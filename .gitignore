@@ -54,3 +54,7 @@ Thumbs.db
 # Generated demo seed outputs
 scripts/seed-map.json
 scripts/seed-expected.json
+
+.env
+.env.*
+!.env.example

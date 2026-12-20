@@ -7,12 +7,62 @@ modules:
       render: native
       title: ContextLedger
       icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  rovo:agent:
+    - key: impact-analyst
+      name: ContextLedger Impact Analyst
+      description: Analyzes Jira and Confluence impact for a requirement change using read-only context and returns citation-verified recommendations.
+      prompt: resource:agent-prompts;impact-analyst.txt
+      conversationStarters:
+        - Analyze impact for my latest run
+      actions:
+        - get-impact-context
+        - submit-impact-report
+  action:
+    - key: get-impact-context
+      name: Get impact context
+      function: rovo-get-context
+      actionVerb: GET
+      description: ALWAYS call this action FIRST when given a ContextLedger run ID (UUID). Run IDs are stored in ContextLedger app storage—NOT in Jira fields, comments, history, or Confluence search. Returns the candidate issues and Confluence pages for that run.
+      inputs:
+        runId:
+          title: Run ID
+          type: string
+          required: true
+          description: The ContextLedger analysis run ID.
+    - key: submit-impact-report
+      name: Submit impact report
+      function: rovo-submit-report
+      actionVerb: CREATE
+      description: After classifying candidates from get-impact-context, call this action to validate and store the structured impact report JSON for the given run ID. Does NOT modify Jira.
+      inputs:
+        runId:
+          title: Run ID
+          type: string
+          required: true
+          description: The ContextLedger analysis run ID.
+        reportJson:
+          title: Impact report JSON
+          type: string
+          required: true
+          description: JSON string matching the ContextLedger impact report schema.
+  consumer:
+    - key: impact-analysis-consumer
+      queue: impact-analysis-queue
+      function: analysis-consumer
   function:
     - key: resolver
       handler: index.handler
+    - key: analysis-consumer
+      handler: consumer.handler
+    - key: rovo-get-context
+      handler: rovoActions.getImpactContextHandler
+    - key: rovo-submit-report
+      handler: rovoActions.submitImpactReportHandler
 resources:
   - key: main
     path: src/frontend/index.jsx
+  - key: agent-prompts
+    path: prompts
 app:
   runtime:
     name: nodejs24.x
@@ -23,3 +73,7 @@ permissions:
   scopes:
     - read:jira-work
     - write:jira-work
+    - storage:app
+    - search:confluence
+    - read:confluence-content.summary
+    - read:chat:rovo
