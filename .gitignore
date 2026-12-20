@@ -50,3 +50,7 @@ Thumbs.db
 
 
 /.forge/
+
+# Generated demo seed outputs
+scripts/seed-map.json
+scripts/seed-expected.json
