@@ -3,9 +3,7 @@
 **Trace requirement changes across Jira & Confluence with Rovo. Citation-verified impact reports, human-approved updates, full undo, and zero external servers.**
 
 > Built for **Atlassian Codegeist 2026** — *Apps for Software Teams* (targeting the *Best Rovo / Assignable Agents* bonus prize)
->
-> - **Install link:** `[INSTALL LINK]`
-> - **Demo video:** `[DEMO VIDEO LINK]`
+
 > - **Privacy policy:** [PRIVACY.md](PRIVACY.md)
 > - **Detailed technical design:** [PROJECT_DETAILS.md](PROJECT_DETAILS.md) (incl. [IDF term ranking](PROJECT_DETAILS.md#3-retrieval--deterministic-idf-search-term-ranking))
 > - **Original MVP design doc:** [DESIGN.md](DESIGN.md)
@@ -104,7 +102,22 @@ flowchart LR
 2. Accept the 6 permissions listed above.
 3. Open any Jira issue and expand the **ContextLedger** panel.
 
-### 2. Create Quick Test Data (~2 min)
+### 2. Create Test Data
+
+#### Option A — Automated demo dataset
+
+For the full 15-issue / 5-page scenario, create an empty test Jira project and Confluence space, then configure your own `.env` using [`.env.example`](.env.example). This optional seed script requires an Atlassian API token.
+
+```powershell
+Copy-Item .env.example .env  # Only if .env does not already exist
+# Fill in .env before running these commands.
+node --env-file=.env scripts/seed.js --check
+node --env-file=.env scripts/seed.js --apply
+```
+
+Review the plan and type `yes` to create the seeded items. See [Demo Data Seed & Reset Script](#demo-data-seed--reset-script) for setup and cleanup details.
+
+#### Option B — Quick manual test data (~2 min)
 - **Jira (4 issues in a test project):**
   1. `"Authenticate with OAuth 2.0 (replacing JWT)"` — add label `requirement`, description `"Replace JWT bearer-token authentication with OAuth 2.0 for all API requests"`.
   2. `"Update JWT token verification middleware"` — link to (1) with `relates to`.
@@ -113,8 +126,6 @@ flowchart LR
 - **Confluence (optional, 2 pages):**
   1. `"ADR-003: Use JWT"` — add label `decision` (include context, decision `"Use JWT"`, and owner).
   2. `"Security Guide"` — describe login using a signed JWT.
-
-*(Want the full 15-issue / 5-page scenario? See [Demo Data Seed & Reset Script](#demo-data-seed--reset-script) below.)*
 
 ### 3. Run, Review, Apply & Undo
 1. Open the requirement issue and expand **ContextLedger** (if missing the `requirement` label, click **Add label**).

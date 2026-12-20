@@ -1,6 +1,6 @@
 # ContextLedger — MVP Design Document
 
-Atlassian Codegeist 2026 · Apps for Software Teams · Draft v1 · 11 Dec 2026
+Atlassian Codegeist 2026 · Apps for Software Teams
 
 ## 1. Goal
 
