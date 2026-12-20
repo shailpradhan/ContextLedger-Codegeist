@@ -38,7 +38,7 @@ export const REQUIRED_ENV_VARS = Object.freeze([
 ]);
 
 /**
- * Synthetic seed dataset matching document/DESIGN.md:
+ * Synthetic seed dataset matching DESIGN.md:
  * - 15 Jira issues: 1 requirement, 3 truly affected (linked), 2 distractors (unlinked), 9 unrelated (unlinked)
  * - 5 Confluence pages: 1 decision (labeled "decision"), 1 API spec, 1 outdated security guide, 2 unrelated
  */
